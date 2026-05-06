@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MH MEDICAL INSTITUTE | Pakistan</title>
+    <style>
+        :root {
+            --primary: #0d6b6e;
+            --primary-dark: #094c4f;
+            --primary-light: #e0f7f8;
+            --gold: #c8963e;
+            --gold-light: #f5e6d0;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --red: #dc2626;
+            --red-light: #fef2f2;
+            --green: #059669;
+            --green-light: #ecfdf5;
+            --blue: #2563eb;
+            --blue-light: #eff6ff;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f0f9f9 0%, #e8f4f5 25%, #fdf6ed 50%, #f0f9f9 75%, #e8f4f5 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--gray-800);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(ellipse at 15% 20%, rgba(13, 107, 110, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 75%, rgba(200, 150, 62, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(13, 107, 110, 0.02) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 30px 30px;
+            position: relative;
+        }
+
+        .logo-area {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary) 0%, #0a8085 100%);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-lg), 0 0 0 8px rgba(13, 107, 110, 0.08);
+            position: relative;
+            animation: pulse-ring 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0%,
+            100% {
+                box-shadow: var(--shadow-lg), 0 0 0 8px rgba(13, 107, 110, 0.08);
+            }
+            50% {
+                box-shadow: var(--shadow-lg), 0 0 0 20px rgba(13, 107, 110, 0.02);
+            }
+        }
+
+        .logo-icon {
+            font-size: 44px;
+            color: white;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .header h1 {
+            font-size: 2.4em;
+            font-weight: 800;
+            color: var(--gray-900);
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .header .subtitle {
+            font-size: 1.05em;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .header .tagline {
+            font-size: 0.95em;
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+
+        .header .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin-top: 14px;
+            border: 1px solid rgba(13, 107, 110, 0.15);
+        }
+
+        /* Main Card */
+        .main-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 35px 30px;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 24px;
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), #0a9ea3, var(--primary));
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .main-card:hover {
+            box-shadow: 0 25px 35px rgba(0, 0, 0, 0.12), 0 12px 15px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .icon-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .icon-circle.whatsapp {
+            background: #dcfce7;
+            color: #25d366;
+        }
+        .icon-circle.facebook {
+            background: #e8f0fe;
+            color: #1877f2;
+        }
+        .icon-circle.contact {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* WhatsApp Contact Card */
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.7em;
+            }
+            .main-card {
+                padding: 24px 18px;
+            }
+            .whatsapp-btn {
+                font-size: 0.9em;
+                padding: 12px 16px;
+            }
+        }
+
+        .info-item {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+
+        .info-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-item .label {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gray-600);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .info-item .value {
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--gray-900);
+            word-break: break-all;
+        }
+
+        .info-item .value.highlight {
+            color: var(--primary);
+            font-size: 1.25em;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #25d366 0%, #1ebc56 100%);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1em;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            letter-spacing: 0.3px;
+            margin-top: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.5);
+            background: linear-gradient(135deg, #20bd5a 0%, #17a84a 100%);
+        }
+
+        .whatsapp-btn:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn .whatsapp-icon {
+            font-size: 1.5em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Divider */
+        .divider {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gray-300), transparent);
+            margin: 28px 0;
+        }
+
+        /* Facebook Verification Section */
+        .fb-verification-card {
+            background: linear-gradient(135deg, #fefefe 0%, #f8fafc 100%);
+            border: 2px dashed #1877f2;
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .fb-verification-card:hover {
+            border-color: #0d5dc4;
+            box-shadow: var(--shadow-lg);
+            background: #fefefe;
+        }
+
+        .fb-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1877f2;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95em;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .fb-verification-card .fb-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 6px;
+        }
+
+        .fb-verification-card .fb-desc {
+            color: var(--gray-600);
+            font-size: 0.9em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .fb-contact-box {
+            background: #f0f7ff;
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: inline-block;
+            border: 1px solid #c5d9f5;
+            margin-top: 4px;
+        }
+
+        .fb-contact-box .fb-label {
+            font-size: 0.78em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .fb-contact-box .fb-number {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #1877f2;
+            letter-spacing: 0.5px;
+        }
+
+        .fb-whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1877f2;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95em;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(24, 119, 242, 0.3);
+            margin-top: 14px;
+        }
+
+        .fb-whatsapp-btn:hover {
+            background: #0d5dc4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(24, 119, 242, 0.45);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .feature-tag {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            padding: 12px 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85em;
+            color: var(--gray-700);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .feature-tag:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .feature-tag .feature-icon {
+            font-size: 1.6em;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--gray-600);
+            font-size: 0.85em;
+        }
+
+        .footer .verified-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0fdf4;
+            color: #059669;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85em;
+            border: 1px solid #bbf7d0;
+            margin-bottom: 8px;
+        }
+
+        /* Pulse dot */
+        .pulse-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #25d366;
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite;
+            margin-right: 2px;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: #1f2937;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9em;
+            z-index: 999;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Ripple effect */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .ripple:active::after {
+            opacity: 1;
+            transition: opacity 0s;
+        }
+
+        /* Copy hint */
+        .copy-hint {
+            font-size: 0.75em;
+            color: #999;
+            margin-top: 4px;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .info-item:hover .copy-hint {
+            opacity: 1;
+        }
+
+        .clickable-number {
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: all;
+        }
+
+        .clickable-number:hover {
+            color: var(--primary-dark) !important;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-area">
+                <span class="logo-icon">MH</span>
+            </div>
+            <p class="subtitle">Premium Healthcare Services</p>
+            <h1>MH MEDICAL INSTITUTE</h1>
+            <p class="tagline">🏥 Your Trusted Partner in Medical Excellence & Healthcare Solutions</p>
+            <div class="location-badge">
+                📍 Pakistan — Serving Nationwide
+            </div>
+        </div>
+
+        <!-- Main Contact Card -->
+        <div class="main-card" id="contact-card">
+            <div class="section-title">
+                <div class="icon-circle whatsapp">
+                    💬
+                </div>
+                <span>Contact Information</span>
+                <span class="pulse-dot" style="margin-left: auto;" title="Available on WhatsApp"></span>
+            </div>
+
+            <div class="contact-info-grid">
+                <div class="info-item">
+                    <div class="label">📞 WhatsApp Number</div>
+                    <div class="value highlight clickable-number" onclick="copyNumber('+923359944742', this)" title="Click to copy">
+                        +92 335 9944742
+                    </div>
+                    <div class="copy-hint">👆 Click to copy number</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">🏥 Institute Name</div>
+                    <div class="value">MH MEDICAL INSTITUTE</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">🌐 Service Area</div>
+                    <div class="value">All Over Pakistan</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">⏰ Availability</div>
+                    <div class="value" style="color: #059669;">Open 24/7 — Contact Anytime</div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Direct Button -->
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="https://wa.me/923359944742?text=Assalam-o-Alaikum!%20I%20am%20contacting%20from%20MH%20MEDICAL%20INSTITUTE%20website.%20I%20need%20information%20about%20your%20services."
+                class="whatsapp-btn ripple" target="_blank" rel="noopener noreferrer" id="mainWhatsappBtn">
+                <span class="whatsapp-icon">💬</span>
+                Chat on WhatsApp Now
+                <span style="font-size:0.8em;opacity:0.9;">(+92 335 9944742)</span>
+            </a>
+        </div>
+
+        <!-- Features -->
+        <div class="features-grid">
+            <div class="feature-tag">
+                <span class="feature-icon">🩺</span> Medical Consultation
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">💊</span> Pharmacy Support
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🏥</span> Hospital Referral
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">📋</span> Health Packages
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🚑</span> Emergency Help
+            </div>
+            <div class="feature-tag">
+                <span class="feature-icon">🔬</span> Lab Services
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Facebook Business Manager Verification Section -->
+    <div class="main-card" style="border-top: 5px solid #1877f2;">
+        <div class="section-title">
+            <div class="icon-circle facebook">
+                📘
+            </div>
+            <span>Facebook Business Manager Verification</span>
+        </div>
+
+        <div class="fb-verification-card">
+            <div class="fb-badge">
+                🔒 Verify Your Business
+            </div>
+            <div class="fb-title">
+                ✅ Get Your Business Verified on Facebook Business Manager
+            </div>
+            <p class="fb-desc">
+                We provide professional <strong>Facebook Business Manager verification</strong> services.
+                Make your business look authentic, build trust with your customers, and unlock
+                premium Facebook features. Contact us now to get started!
+            </p>
+
+            <div class="fb-contact-box">
+                <div class="fb-label">📱 Contact for FB Verification (WhatsApp)</div>
+                <div class="fb-number clickable-number" onclick="copyNumber('+8801939219493', this)" title="Click to copy">
+                    +880 1939-219493
+                </div>
+                <div class="copy-hint" style="color:#888;">👆 Click to copy number</div>
+            </div>
+
+            <br>
+            <a href="https://wa.me/8801939219493?text=Hello!%20I%20am%20interested%20in%20Facebook%20Business%20Manager%20verification%20service.%20Please%20guide%20me%20through%20the%20process."
+            class="fb-whatsapp-btn ripple" target="_blank" rel="noopener noreferrer" id="fbWhatsappBtn">
+            💬 WhatsApp for FB Verification
+            <span style="font-size:0.8em;opacity:0.9;">(+880 1939-219493)</span>
+        </a>
+
+        <p style="font-size:0.78em;color:#888;margin-top:12px;">
+            📌 This number is specifically for <strong>Facebook Business Manager verification</strong> inquiries only.
+        </p>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="verified-tag">
+        ✅ Verified & Trusted Medical Institute — Pakistan
+    </div>
+    <p style="margin-top:6px;">
+        &copy; 2025 <strong>MH MEDICAL INSTITUTE</strong> — All Rights Reserved.
+    </p>
+    <p style="font-size:0.8em;color:#999;">
+        Serving with integrity & excellence across Pakistan 🇵🇰
+    </p>
+</div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast">📋 Number copied successfully!</div>
+
+<script>
+    // Copy number to clipboard
+    function copyNumber(number, element) {
+        navigator.clipboard.writeText(number.replace(/\s+/g, '')).then(() => {
+            showToast('📋 Number copied: ' + number);
+            // Brief highlight effect
+            element.style.transform = 'scale(1.04)';
+            element.style.transition = 'transform 0.15s ease';
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 200);
+        }).catch(() => {
+            // Fallback
+            const tempInput = document.createElement('input');
+            tempInput.value = number.replace(/\s+/g, '');
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('📋 Number copied: ' + number);
+        });
+    }
+
+    // Toast function
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2200);
+    }
+
+    // Track button clicks (console)
+    document.getElementById('mainWhatsappBtn').addEventListener('click', function() {
+        console.log('✅ Main WhatsApp button clicked — +923359944742');
+    });
+
+    document.getElementById('fbWhatsappBtn').addEventListener('click', function() {
+        console.log('✅ FB Verification WhatsApp button clicked — +8801939219493');
+    });
+
+    // Add keyboard shortcut: Ctrl+C on focused number copies it
+    document.querySelectorAll('.clickable-number').forEach(el => {
+        el.setAttribute('tabindex', '0');
+        el.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const number = this.textContent.trim();
+                copyNumber(number, this);
+            }
+        });
+    });
+
+    console.log('🏥 MH MEDICAL INSTITUTE — Website Loaded Successfully');
+    console.log('📞 Main Contact (Pakistan): +923359944742');
+    console.log('📘 FB Verification Contact: +8801939219493');
+    console.log('💡 Tip: Click on any phone number to copy it!');
+</script>
+</body>
+</html>
